@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build & package outputs
+dist/
+dist-lib/
+*.ehpk
+*.tgz
+*.tsbuildinfo
+
+# Logs & local debug artifacts
+*.log
+npm-debug.log*
+glasses_*.png
+coverage/
+
+# Environment & editor/OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

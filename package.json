@@ -1,0 +1,72 @@
+{
+  "name": "evenmark",
+  "version": "0.1.0",
+  "description": "Zero-bitmap Markdown parser, G2 LVGL pixel-metrics renderer, and EvenHub glasses reader library for Even Realities G2",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elijahsgh/evenmark.git"
+  },
+  "homepage": "https://github.com/elijahsgh/evenmark#readme",
+  "bugs": {
+    "url": "https://github.com/elijahsgh/evenmark/issues"
+  },
+  "type": "module",
+  "main": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./markdown": {
+      "types": "./dist-lib/markdown/index.d.ts",
+      "import": "./dist-lib/markdown/index.js"
+    },
+    "./compositor": {
+      "types": "./dist-lib/compositor/index.d.ts",
+      "import": "./dist-lib/compositor/index.js"
+    },
+    "./glasses": {
+      "types": "./dist-lib/glasses/index.d.ts",
+      "import": "./dist-lib/glasses/index.js"
+    },
+    "./preview": {
+      "types": "./dist-lib/preview/index.d.ts",
+      "import": "./dist-lib/preview/index.js"
+    }
+  },
+  "files": [
+    "dist-lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "start": "node scripts/start-sim.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "build:demo": "tsc --noEmit && vite build",
+    "build": "npm run build:lib && npm run build:demo",
+    "test": "npm run build:lib && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm test",
+    "preview": "vite preview",
+    "pack": "npm run build:demo && node scripts/pack-ehpk.mjs"
+  },
+  "peerDependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16"
+  },
+  "peerDependenciesMeta": {
+    "@evenrealities/even_hub_sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "@evenrealities/evenhub-cli": "^0.2.0",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  }
+}
